@@ -16,7 +16,14 @@
       --piedra: #FF6B4A;
       --papel: #FFD43B;
       --tijera: #4C6EF5;
-      --accent: #BDB6A6;
+      --neutral: #BDB6A6;
+      --rosa: #FFD1E3;
+      --rosa-2: #FFB8D2;
+      --lila: #D9C8FF;
+      --menta: #BFF0D4;
+      --crema: #FFE9A8;
+      --cielo: #BFD7FF;
+      --accent: var(--neutral);
       --border: 3px solid var(--ink);
       --shadow: 6px 6px 0 var(--ink);
       --radius: 14px;
@@ -141,6 +148,7 @@
       padding: 20px;
       line-height: 1.6;
     }
+    .placeholder[hidden] { display: none; }
 
     .corner {
       position: absolute;
@@ -159,21 +167,56 @@
     .btn {
       width: 100%;
       margin-top: 14px;
-      padding: 12px;
+      padding: 13px;
       font-family: var(--mono);
       font-size: 13px;
       font-weight: 700;
+      letter-spacing: .02em;
       color: var(--ink);
-      background: var(--muted);
+      background: var(--rosa);
       border: var(--border);
-      border-radius: 8px;
+      border-radius: 999px;
       box-shadow: 4px 4px 0 var(--ink);
       cursor: pointer;
-      transition: transform .08s, box-shadow .08s;
+      transition: transform .08s, box-shadow .08s, background .2s;
     }
-    .btn:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
+    .btn:hover:not(:disabled) { background: var(--rosa-2); transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
     .btn:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
-    .btn:disabled { cursor: default; }
+    .btn:disabled { cursor: wait; opacity: .7; }
+    .btn.stop { background: var(--card); }
+    .btn.stop:hover:not(:disabled) { background: var(--rosa); }
+
+    /* ---------- Decoraciones laterales ---------- */
+    .deco { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .app { position: relative; z-index: 1; }
+
+    .d {
+      position: absolute;
+      filter: drop-shadow(4px 4px 0 var(--ink));
+      animation: flotar var(--t, 6s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+    .d svg { width: 100%; height: 100%; overflow: visible; display: block; }
+    .d svg * { stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+
+    .sticker {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      background: var(--card);
+      border: var(--border);
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+      50%      { transform: translateY(-12px) rotate(calc(var(--r, 0deg) + 6deg)); }
+    }
+
+    @media (max-width: 1180px) { .deco .hide-md { display: none; } }
+    @media (max-width: 760px)  { .deco { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .d { animation: none; } }
 
     /* ---------- Resultado principal ---------- */
     .result {
@@ -283,6 +326,46 @@
   </style>
 </head>
 <body>
+  <!-- Decoraciones (solo visuales) -->
+  <div class="deco" aria-hidden="true">
+    <!-- Lado izquierdo -->
+    <div class="d" style="top:9%; left:3%; width:70px; height:70px; --r:-12deg; --t:7s;">
+      <svg viewBox="0 0 100 100"><polygon fill="var(--crema)" points="50,5 61,38 96,38 68,59 79,92 50,72 21,92 32,59 4,38 39,38"/></svg>
+    </div>
+    <div class="d hide-md" style="top:30%; left:7%; width:38px; height:38px; --t:5s; --delay:-1s;">
+      <svg viewBox="0 0 100 100"><path fill="var(--rosa-2)" d="M50 0C55 35 65 45 100 50 65 55 55 65 50 100 45 65 35 55 0 50 35 45 45 35 50 0Z"/></svg>
+    </div>
+    <div class="d" style="top:46%; left:2%; width:84px; height:84px; --r:8deg; --t:8s; --delay:-2s;">
+      <svg viewBox="0 0 100 100">
+        <circle fill="var(--lila)" cx="50" cy="22" r="18"/><circle fill="var(--lila)" cx="78" cy="50" r="18"/>
+        <circle fill="var(--lila)" cx="50" cy="78" r="18"/><circle fill="var(--lila)" cx="22" cy="50" r="18"/>
+        <circle fill="var(--crema)" cx="50" cy="50" r="14"/>
+      </svg>
+    </div>
+    <div class="d hide-md" style="top:70%; left:6%; width:90px; height:40px; --r:-6deg; --t:6s; --delay:-3s;">
+      <svg viewBox="0 0 100 40"><path fill="none" style="stroke-width:7" d="M5 25 Q17 5 30 25 T55 25 T80 25 T100 20"/></svg>
+    </div>
+    <div class="d" style="top:85%; left:2.5%; width:54px; height:54px; --r:-10deg; --t:6.5s; --delay:-1.5s;">
+      <svg viewBox="0 0 100 100"><path fill="var(--rosa)" d="M50 88C20 65 5 48 5 30 5 15 17 5 30 5 40 5 47 11 50 18 53 11 60 5 70 5 83 5 95 15 95 30 95 48 80 65 50 88Z"/></svg>
+    </div>
+
+    <!-- Lado derecho -->
+    <div class="d sticker hide-md" style="top:8%; right:4%; --r:8deg; --t:7s; background:var(--rosa);">hola ✿ ML</div>
+    <div class="d" style="top:22%; right:3%; width:64px; height:64px; --r:14deg; --t:6s; --delay:-2s;">
+      <svg viewBox="0 0 100 100"><path fill="var(--menta)" d="M50 0C55 35 65 45 100 50 65 55 55 65 50 100 45 65 35 55 0 50 35 45 45 35 50 0Z"/></svg>
+    </div>
+    <div class="d hide-md" style="top:42%; right:7%; width:46px; height:46px; --t:5.5s; --delay:-4s;">
+      <svg viewBox="0 0 100 100"><circle fill="var(--cielo)" cx="50" cy="50" r="44"/><circle fill="var(--card)" cx="36" cy="38" r="10" style="stroke-width:0"/></svg>
+    </div>
+    <div class="d" style="top:58%; right:2.5%; width:76px; height:76px; --r:-8deg; --t:7.5s; --delay:-1s;">
+      <svg viewBox="0 0 100 100"><path fill="var(--rosa-2)" d="M50 88C20 65 5 48 5 30 5 15 17 5 30 5 40 5 47 11 50 18 53 11 60 5 70 5 83 5 95 15 95 30 95 48 80 65 50 88Z"/></svg>
+    </div>
+    <div class="d hide-md" style="top:78%; right:6%; width:42px; height:42px; --r:20deg; --t:6s; --delay:-2.5s;">
+      <svg viewBox="0 0 100 100"><polygon fill="var(--lila)" points="50,5 61,38 96,38 68,59 79,92 50,72 21,92 32,59 4,38 39,38"/></svg>
+    </div>
+    <div class="d sticker" style="top:90%; right:3%; --r:-6deg; --t:8s; background:var(--menta);">✌️ ✋ ✊</div>
+  </div>
+
   <main class="app">
     <span class="tag">LAB 07 · TEACHABLE MACHINE</span>
 
@@ -301,7 +384,7 @@
 
         <div class="viewport" id="viewport">
           <div class="placeholder" id="placeholder">
-            📷<br>Presiona el botón para<br>encender la cámara
+            📷<br>Cámara apagada<br>Presiona el botón para encenderla
           </div>
           <span class="corner c-tl"></span>
           <span class="corner c-tr"></span>
@@ -309,7 +392,7 @@
           <span class="corner c-br"></span>
         </div>
 
-        <button class="btn" id="btn" type="button" onclick="iniciar()">▶ Iniciar cámara y modelo</button>
+        <button class="btn" id="btn" type="button" onclick="toggleCamara()">▶ Encender cámara</button>
         <div class="error" id="error"></div>
       </div>
 
@@ -327,7 +410,7 @@
           <div>
             <small>GESTO DETECTADO</small>
             <h2 id="resName">Esperando…</h2>
-            <p id="resConf">Inicia la cámara para empezar</p>
+            <p id="resConf">Enciende la cámara para empezar</p>
           </div>
         </div>
 
@@ -350,19 +433,27 @@
   <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
 
   <script>
-    const URL_MODELO = "./my_model/";
-    const INTERVALO_MS = 150;
-    const RING_LEN = 2 * Math.PI * 44;
+    // ================= Configuración =================
+    const URL_MODELO   = "./my_model/";
+    const INTERVALO_MS = 150;   // cada cuánto se predice
+    const VENTANA      = 5;     // nº de predicciones que se promedian (suaviza saltos)
+    const UMBRAL       = 0.75;  // confianza mínima para aceptar un gesto
+    const RING_LEN     = 2 * Math.PI * 44;
 
-    // Estilo por clase (clave = nombre en minúsculas, tal como está en Teachable Machine)
+    // Estilo por clase (clave = nombre en minúsculas, igual que en Teachable Machine)
     const ESTILOS = {
       piedra: { emoji: "✊", color: "var(--piedra)" },
       papel:  { emoji: "✋", color: "var(--papel)"  },
-      tijera: { emoji: "✌️", color: "var(--tijera)" }
+      tijera: { emoji: "✌️", color: "var(--tijera)" },
+      fondo:  { emoji: "🚫", color: "var(--neutral)", vacia: true },
+      nada:   { emoji: "🚫", color: "var(--neutral)", vacia: true }
     };
     const RESPALDO = ["#FF6B4A", "#FFD43B", "#4C6EF5", "#2BB673", "#C04CF5"];
 
-    let model, webcam, clases = [], ultimaPrediccion = 0, prediciendo = false;
+    // ================= Estado =================
+    let model = null, webcam = null, clases = [];
+    let historial = [], rafId = null, activa = false;
+    let ultimaPrediccion = 0, prediciendo = false;
 
     const $ = (id) => document.getElementById(id);
 
@@ -370,12 +461,13 @@
       return ESTILOS[nombre.toLowerCase()] || { emoji: "🔹", color: RESPALDO[i % RESPALDO.length] };
     }
 
-    // Chips del header (por defecto las 3 clases del lab)
     function pintarChips(nombres) {
-      $("chips").innerHTML = nombres.map((n, i) => {
-        const e = estiloDe(n, i);
-        return `<div class="chip" style="background:${e.color}" title="${n}">${e.emoji}</div>`;
-      }).join("");
+      $("chips").innerHTML = nombres
+        .filter((n) => !estiloDe(n, 0).vacia)
+        .map((n, i) => {
+          const e = estiloDe(n, i);
+          return `<div class="chip" style="background:${e.color}" title="${n}">${e.emoji}</div>`;
+        }).join("");
     }
     pintarChips(["Piedra", "Papel", "Tijera"]);
 
@@ -395,45 +487,82 @@
       $("backend").textContent = tf.getBackend();
     }
 
-    async function iniciar() {
+    // ================= Encender / apagar =================
+    function toggleCamara() {
+      activa ? apagar() : encender();
+    }
+
+    async function encender() {
       const btn = $("btn");
       btn.disabled = true;
-      btn.textContent = "⏳ Cargando modelo…";
       $("error").style.display = "none";
 
       try {
-        await elegirBackend();
+        // El modelo se carga solo la primera vez
+        if (!model) {
+          btn.textContent = "⏳ Cargando modelo…";
+          await elegirBackend();
+          model = await tmImage.load(URL_MODELO + "model.json", URL_MODELO + "metadata.json");
+          clases = model.getClassLabels();
+          construirBarras();
+          pintarChips(clases);
+        }
 
-        // 1. Cargar el modelo exportado de Teachable Machine
-        model = await tmImage.load(URL_MODELO + "model.json", URL_MODELO + "metadata.json");
-        clases = model.getClassLabels();
-        construirBarras();
-        pintarChips(clases);
-
-        // 2. Encender la cámara (cuadrada, efecto espejo)
         btn.textContent = "⏳ Encendiendo cámara…";
-        webcam = new tmImage.Webcam(400, 400, true);
-        await webcam.setup();
+        webcam = new tmImage.Webcam(400, 400, true); // cuadrada + espejo
+        await webcam.setup({ facingMode: "user" });
         await webcam.play();
 
-        $("placeholder").remove();
+        $("placeholder").hidden = true;
         $("viewport").prepend(webcam.canvas);
         $("live").classList.add("on");
-        btn.textContent = "● Cámara activa";
-        $("interval").textContent = INTERVALO_MS;
 
-        window.requestAnimationFrame(loop);
+        activa = true;
+        historial = [];
+        ultimaPrediccion = 0;
+
+        btn.textContent = "■ Apagar cámara";
+        btn.classList.add("stop");
+        btn.disabled = false;
+
+        rafId = window.requestAnimationFrame(loop);
       } catch (err) {
         console.error(err);
         btn.disabled = false;
         btn.textContent = "↻ Reintentar";
-        const sinModelo = String(err).includes("404") || String(err).toLowerCase().includes("fetch");
-        mostrarError(sinModelo
+        const txt = String(err).toLowerCase();
+        mostrarError(!model || txt.includes("404") || txt.includes("fetch")
           ? "No se encontró <b>my_model/</b>. Verifica la carpeta y abre la página con <b>Live Server</b>."
           : "No se pudo acceder a la cámara. Concede el permiso y vuelve a intentar.");
       }
     }
 
+    function apagar() {
+      activa = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+
+      if (webcam) {
+        webcam.stop();            // libera la cámara (se apaga la luz del webcam)
+        webcam.canvas.remove();
+        webcam = null;
+      }
+
+      $("placeholder").hidden = false;
+      $("live").classList.remove("on");
+      $("latency").textContent = "-- ms";
+
+      const btn = $("btn");
+      btn.textContent = "▶ Encender cámara";
+      btn.classList.remove("stop");
+
+      reiniciarUI("Cámara apagada", "Enciende la cámara para continuar");
+    }
+
+    // Apaga la cámara si se cierra o recarga la pestaña
+    window.addEventListener("beforeunload", () => { if (activa) apagar(); });
+
+    // ================= UI =================
     function construirBarras() {
       $("bars").style.setProperty("--n", clases.length);
       $("nClasses").textContent = `${clases.length} clases`;
@@ -448,42 +577,77 @@
       }).join("");
     }
 
+    function reiniciarUI(titulo, subtitulo) {
+      clases.forEach((_, i) => {
+        $(`fill-${i}`).style.height = "0%";
+        $(`pct-${i}`).textContent = "0.0%";
+      });
+      document.querySelectorAll(".bar-card").forEach((el) => el.classList.remove("active"));
+      pintarResultado("🤖", titulo, subtitulo, "var(--card)", 0);
+      document.documentElement.style.setProperty("--accent", "var(--neutral)");
+    }
+
+    function pintarResultado(emoji, nombre, texto, fondo, conf) {
+      $("result").style.setProperty("--result-bg", fondo);
+      $("resEmoji").textContent = emoji;
+      $("resName").textContent = nombre;
+      $("resConf").textContent = texto;
+      $("ringBar").style.strokeDashoffset = RING_LEN * (1 - conf);
+    }
+
+    // ================= Predicción =================
     async function loop(t) {
+      if (!activa) return;
       webcam.update();
+
       if (!prediciendo && t - ultimaPrediccion >= INTERVALO_MS) {
         ultimaPrediccion = t;
         prediciendo = true;
         await predecir();
         prediciendo = false;
       }
-      window.requestAnimationFrame(loop);
+      if (activa) rafId = window.requestAnimationFrame(loop);
     }
 
     async function predecir() {
       const t0 = performance.now();
       const predicciones = await model.predict(webcam.canvas);
+      if (!activa) return; // se apagó mientras predecía
       $("latency").textContent = `${Math.round(performance.now() - t0)} ms`;
 
+      // Promedio móvil de las últimas VENTANA predicciones → evita parpadeos
+      historial.push(predicciones.map((p) => p.probability));
+      if (historial.length > VENTANA) historial.shift();
+      const prom = clases.map((_, i) =>
+        historial.reduce((s, h) => s + h[i], 0) / historial.length
+      );
+
       let top = 0;
-      predicciones.forEach((p, i) => {
-        const pct = p.probability * 100;
-        $(`fill-${i}`).style.height = `${pct}%`;
-        $(`pct-${i}`).textContent = `${pct.toFixed(1)}%`;
-        if (p.probability > predicciones[top].probability) top = i;
+      prom.forEach((p, i) => {
+        $(`fill-${i}`).style.height = `${(p * 100).toFixed(1)}%`;
+        $(`pct-${i}`).textContent = `${(p * 100).toFixed(1)}%`;
+        if (p > prom[top]) top = i;
       });
 
-      document.querySelectorAll(".bar-card").forEach((el, i) => el.classList.toggle("active", i === top));
+      const nombre = clases[top];
+      const e = estiloDe(nombre, top);
+      const conf = prom[top];
+      const seguro = conf >= UMBRAL && !e.vacia;
 
-      const ganador = predicciones[top];
-      const e = estiloDe(ganador.className, top);
-      const conf = ganador.probability;
+      document.querySelectorAll(".bar-card").forEach((el, i) =>
+        el.classList.toggle("active", seguro && i === top)
+      );
 
-      document.documentElement.style.setProperty("--accent", e.color);
-      $("result").style.setProperty("--result-bg", e.color);
-      $("resEmoji").textContent = e.emoji;
-      $("resName").textContent = ganador.className;
-      $("resConf").textContent = `${(conf * 100).toFixed(1)}% de confianza`;
-      $("ringBar").style.strokeDashoffset = RING_LEN * (1 - conf);
+      if (seguro) {
+        document.documentElement.style.setProperty("--accent", e.color);
+        pintarResultado(e.emoji, nombre, `${(conf * 100).toFixed(1)}% de confianza`, e.color, conf);
+      } else {
+        document.documentElement.style.setProperty("--accent", "var(--neutral)");
+        const msg = e.vacia
+          ? "Muestra tu mano frente a la cámara"
+          : `Confianza baja (${(conf * 100).toFixed(0)}%) · centra la mano`;
+        pintarResultado("🤔", "Sin gesto", msg, "var(--card)", conf);
+      }
     }
   </script>
 </body>
